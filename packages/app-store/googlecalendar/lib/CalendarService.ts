@@ -341,7 +341,14 @@ class GoogleCalendarService implements Calendar {
             }
             this.log.error(
               "Google Calendar patch after insert failed; keeping the created event",
-              safeStringify({ error: patchError, eventId: event.id, selectedCalendar, credentialId })
+              // Only the reason and status: the full error holds the request headers with the access token
+              safeStringify({
+                reason,
+                status: (patchError as { response?: { status?: number } })?.response?.status,
+                eventId: event.id,
+                selectedCalendar,
+                credentialId,
+              })
             );
             break;
           }

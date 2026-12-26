@@ -8,6 +8,5 @@
       "path": "/api/tasks/cron",
       "schedule": "*/15 * * * *"
     }
-  ],
-  "functions": {}
+  ]
 }
